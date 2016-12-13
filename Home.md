@@ -60,6 +60,6 @@ The templates folders are stored in `/site/templates/`. The available placeholde
 
 Page templates can call partial templates, such as header, footer or sidebar, using:
 
-`<?php include get_theme_directory('header.php'); ?>`
+    <?php include get_theme_directory('header.php'); ?>
 
 and by specifying the template filename.
