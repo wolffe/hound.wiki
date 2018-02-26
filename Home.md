@@ -4,17 +4,28 @@ Hound is a lite, flat-file, PHP-based content management system. It uses `.txt` 
 
 # Installation
 
-Modify `.htaccess` and (optionally) add the folder name as below:
+If Hound is installed in the domain root, modify `.htaccess` as below:
+
+    <IfModule mod_rewrite.c>
+    RewriteEngine on
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^([^?]*)$ /index.php [NC,L,QSA]
+    </IfModule>
+
+If Hound is installed in a subdirectory, modify `RewriteRule` in `.htaccess` as below:
 
     RewriteRule ^([^?]*)$ /subfolder/index.php [NC,L,QSA]
 
 Set the required parameters in `config.php` file located in the root folder:
 
     $password = 'adminpassword';
-    $path = '/subfolder/';
-    $urlwebsite = 'https://www.example.com';
+    $path = '/subfolder/'; // include trailing slash
+    $urlwebsite = 'https://www.example.com'; // exclude trailing slash
 
 Set permissions (chmod) to 755 for `site` and `files` folders (inherit/recursive)
+
+Login to your admin section - `https://www.example.com/admin` and create your first page. Use `index` as page slug in order to set the page as homepage.
 
 # Features
 
